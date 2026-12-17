@@ -142,16 +142,16 @@ const exp=[
  {n:'Our proposition',f:'Explainer film',s:'rev',u:F+'bc1443b4-80ca-40ef-95bc-ba1d831a3af4',x:'Version 2',d:'2026-12-17'},
  {n:'Working with a portfolio manager',f:'Explainer film',s:'rev',u:F+'74f326c2-0d5c-4b06-a69c-ee48b1edbb79',x:'Version 2',d:'2026-12-17'},
  {n:'What a good file looks like',f:'Explainer film',s:'rev',u:F+'3df15b75-ac19-4eb8-9ece-dab6bf6039c8',x:'Version 2',d:'2026-12-17'},
- {n:'Restricted vs unrestricted',f:'Explainer film',s:'prod',u:F+'913d7f03-7b34-4340-a273-fa170e05c550',x:'Link shows the earlier cut and its comments. New cut to follow'},
+ {n:'Restricted vs unrestricted',f:'Explainer film',s:'rev',u:F+'0c054e30-329a-4bbd-918c-905fd3af24a5',x:'Version 3',d:'2026-12-17'},
  {n:'Why a client should move',f:'Explainer film',s:'rev',u:F+'4d71242e-4e17-4eec-bbc6-ede5334ecd4e',x:'Version 1',d:'2026-12-16'},
  {n:'Supporting vulnerable clients',f:'Explainer film',s:'prod',u:''},
  {n:'How a case moves',f:'Explainer film',s:'rev',u:F+'02f0514d-25f9-45a7-b9cb-3b8faad92ec5',x:'Version 1',d:'2026-12-17'},
  {n:'AI and your money',f:'Explainer film',s:'rev',u:F+'4835dcf0-1c30-4c56-bdbf-3b71f1f3b8fc',x:'Version 2',d:'2026-12-17'}
 ];
 const vox=[
- ['Kenneth Fry','Head of Tunbridge Wells','24 Dec'],['Paul Stevens','Senior Portfolio Manager','24 Dec'],['Gemma Stewart','Financial Planner','24 Dec'],
+ ['Kenneth Fry','Head of Tunbridge Wells','24 Dec','https://next.frame.io/project/d40a0e96-05cb-4a3a-a2f8-ee868d3131e6/view/ed577b65-b70e-4ea5-9789-c3d711f9acaa','2026-12-17'],['Paul Stevens','Senior Portfolio Manager','24 Dec'],['Gemma Stewart','Financial Planner','24 Dec'],
  ['Shane Mpofu','Financial Adviser','January'],['David Battersby','Portfolio Manager','January'],['Jemma King','Financial Planner','January']
-].map(([n,r,d])=>({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''}));
+].map(([n,r,d,u,a])=>u?({n,x:r+'. Version 1',f:'Vox pop, 9:16 and 16:9',s:'rev',u,d:a}):({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''})).sort((a,b)=>(b.s==='rev')-(a.s==='rev'));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const td=(n=>n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'))(new Date());
 const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -163,7 +163,7 @@ const ready=exp.filter(v=>v.s==='rev').sort((a,b)=>(b.x||'').startsWith('Priorit
 document.getElementById('exp-rev').innerHTML=ready.length?hd+ready.map(row).join(''):'<p class="sub">Nothing waiting for review right now.</p>';
 document.getElementById('exp-wip').innerHTML=hd+wip.map(row).join('');
 const w=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
-document.getElementById('lede').textContent=`${w[ready.length]||ready.length} explainer film${ready.length===1?' is':'s are'} ready for your review. ${w[wip.length]||wip.length} ${wip.length===1?'is':'are'} still being edited.`+((n=>n?` ${w[n]||n} ${n===1?'was':'were'} added today.`:'')(ready.filter(v=>v.d===td).length));
+document.getElementById('lede').textContent=`${w[ready.length]||ready.length} explainer film${ready.length===1?' is':'s are'} ready for your review. ${w[wip.length]||wip.length} ${wip.length===1?'is':'are'} still being edited.`+((n=>n?` ${w[n]||n} conference vox pop${n===1?' is':'s are'} ready too.`:'')(vox.filter(v=>v.s==='rev').length))+((n=>n?` ${w[n]||n} ${n===1?'film was':'films were'} added today.`:'')(ready.concat(vox).filter(v=>v.d===td).length));
 document.getElementById('vox').innerHTML=hd+vox.map(row).join('');
 const order=['prod','rev','amd','ok'];
 const cnt=order.map(k=>[k,exp.filter(v=>v.s===k).length]);
