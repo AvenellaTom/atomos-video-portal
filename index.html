@@ -38,7 +38,12 @@ h2{font:400 clamp(30px,3.6vw,40px)/1.1 Gloock,"Walbaum Display",Georgia,serif;ma
 .nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:16px}
 .nav a{color:var(--white);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-block:8px}
 .nav a:hover,.nav a:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
-section:nth-of-type(even){background:var(--stone)}
+section.alt{background:var(--stone)}
+section.proj{background:var(--sgreen);color:var(--white);padding-block:clamp(28px,4vw,44px)}
+section.proj h2{color:var(--white);font-size:clamp(34px,4.4vw,48px)}
+section.proj .sub{color:var(--lstone);margin:0}
+section.proj .flag{color:var(--lime)}
+h3{font:400 clamp(24px,2.8vw,30px)/1.15 Gloock,"Walbaum Display",Georgia,serif;margin:0 0 8px;color:var(--green)}
 .sub{color:var(--soft);margin:0 0 24px;max-width:66ch}
 .row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .row:last-child{border-bottom:1px solid var(--line)}
@@ -80,37 +85,63 @@ footer img{width:130px;height:auto}
   </div>
   <h1>Our films <i>&amp;</i> where they stand</h1>
   <p class="lede" id="lede">Every film in progress, with its stage and a link to watch and comment in Frame.io.</p>
-  <div class="pipe" aria-label="Explainer series by stage">
-   <div class="pipe-bar" id="bar"></div>
-   <div class="pipe-keys" id="keys"></div>
-  </div>
-  <nav class="nav" aria-label="Sections">
-   <a href="#review">Ready for your review</a>
-   <a href="#progress">Still being edited</a>
+  <nav class="nav" aria-label="Projects">
+   <a href="#explainers">Explainer series</a>
+   <a href="#voxpops">Conference vox pops</a>
   </nav>
  </div>
 </header>
 
+<section class="band proj" id="explainers">
+ <div class="in">
+  <span class="flag">Open project 1 of 2</span>
+  <h2>Explainer series</h2>
+  <p class="sub" id="exp-sum"></p>
+ </div>
+</section>
+
 <section class="band" id="review">
  <div class="in">
-  <h2>Ready for your review</h2>
+  <h3>Ready for your review</h3>
   <p class="sub">These explainer films are ready to watch. Please leave your comments in Frame.io.</p>
   <div class="list" id="exp-rev"></div>
  </div>
 </section>
 
-<section class="band" id="progress">
+<section class="band alt" id="progress">
  <div class="in">
-  <h2>Still being edited</h2>
+  <h3>Still being edited</h3>
   <p class="sub">Not ready for review yet. Each film moves up to the section above once its new cut is in Frame.io.</p>
   <div class="list" id="exp-wip"></div>
+ </div>
+</section>
+
+<section class="band proj" id="voxpops">
+ <div class="in">
+  <span class="flag">Open project 2 of 2</span>
+  <h2>Conference vox pops</h2>
+  <p class="sub" id="vox-sum"></p>
+ </div>
+</section>
+
+<section class="band" id="vox-list">
+ <div class="in">
+  <p class="sub">Twelve short films from the conference: six people, each cut in 9:16 and 16:9. The first three people are due 24 December, the rest in January. All the raw footage is in one Frame.io folder.</p>
+  <div class="pri light" style="margin-bottom:24px">
+   <div>
+    <span class="flag">Raw footage</span>
+    <div class="name">Conference interviews, all six people</div>
+   </div>
+   <a class="btn" href="https://f.io/0u_qPnav">Open in Frame.io</a>
+  </div>
+  <div class="list" id="vox"></div>
  </div>
 </section>
 
 <footer class="band">
  <div class="in">
   <div>
-   <p>Stages run from In production, to Needs your review, to Amends in progress, to Approved.</p>
+   <p>Stages run from In production or Scheduled, to Needs your review, to Amends in progress, to Approved.</p>
    <p>Where a link shows as to follow, the film is still being edited or has not yet been added to Frame.io.</p>
   </div>
   <img src="logo-white.png" alt="atomos">
@@ -144,20 +175,17 @@ const row=v=>`<div class="row"><div class="name">${esc(v.n)}${v.d===td?'<span cl
 const hd='<div class="row hd"><div>Film</div><div>Format</div><div>Stage</div><div></div></div>';
 const rk={amd:0,prod:1,ok:2};
 const $=(id,p,v)=>{const e=document.getElementById(id);if(e)e[p]=v;};
-const vxOnly=!document.getElementById('exp-rev');
 const ready=exp.filter(v=>v.s==='rev').sort((a,b)=>(b.x||'').startsWith('Priority')-(a.x||'').startsWith('Priority')||(b.d||'').localeCompare(a.d||'')), wip=exp.filter(v=>v.s!=='rev').sort((a,b)=>rk[a.s]-rk[b.s]);
 $('exp-rev','innerHTML',ready.length?hd+ready.map(row).join(''):'<p class="sub">Nothing waiting for review right now.</p>');
 $('exp-wip','innerHTML',hd+wip.map(row).join(''));
-const w=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
-const vr=vox.filter(v=>v.s==='rev'),vs=vox.filter(v=>v.s!=='rev');
-const today=(l,n=l.filter(v=>v.d===td).length)=>n?` ${w[n]||n} ${n===1?'film was':'films were'} added today.`:'';
-$('lede','textContent',vxOnly?`${w[vr.length]||vr.length} vox pop${vr.length===1?' is':'s are'} ready for your review. ${w[vs.length]||vs.length} ${vs.length===1?'is':'are'} still to come.`+today(vr):`${w[ready.length]||ready.length} explainer film${ready.length===1?' is':'s are'} ready for your review. ${w[wip.length]||wip.length} ${wip.length===1?'is':'are'} still being edited.`+today(ready));
 $('vox','innerHTML',hd+vox.map(row).join(''));
-const L=vxOnly?vox:exp,order=vxOnly?['sch','rev','amd','ok']:['prod','rev','amd','ok'];
-const cnt=order.map(k=>[k,L.filter(v=>v.s===k).length]);
-const tot=L.length;
-$('bar','innerHTML',cnt.filter(([,c])=>c).map(([k,c])=>`<div style="width:${c/tot*100}%;background:${ST[k][1]};color:${k==='amd'||k==='ok'?'#fff':'#233F2F'}">${c}</div>`).join(''));
-$('keys','innerHTML',cnt.map(([k,c])=>`<div class="key"><span class="dot" style="background:${ST[k][1]}"></span><b>${c}</b>${ST[k][0]}</div>`).join(''));
+const w=['none','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const nw=n=>w[n]||String(n), Nw=n=>{const t=nw(n);return t[0].toUpperCase()+t.slice(1)};
+const vr=vox.filter(v=>v.s==='rev'),vs=vox.filter(v=>v.s!=='rev');
+const nt=[...ready,...vr].filter(v=>v.d===td).length;
+$('lede','textContent',`Two open projects. ${Nw(ready.length)} explainer film${ready.length===1?'':'s'} and ${nw(vr.length)} vox pop${vr.length===1?'':'s'} ${ready.length+vr.length===1?'is':'are'} ready for your review.`+(nt?` ${Nw(nt)} ${nt===1?'was':'were'} added today.`:''));
+$('exp-sum','textContent',`Made in house. ${Nw(ready.length)} ready for your review, ${nw(wip.length)} still being edited.`);
+$('vox-sum','textContent',`Filmed at the conference. ${Nw(vr.length)} ready for your review, ${nw(vs.length)} still to come.`);
 }
 </script>
 </body>
