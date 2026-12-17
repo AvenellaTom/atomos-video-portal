@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomos video portal</title>
+<meta name="claude:search" content="A single page that gathers a client's video work in one place: explainer films, conference vox pops and event films, each with its current stage and a link to review it in Frame.io. It opens with a stage pipeline for the explainer series, then lists each film in grouped sections. Branded in deep green, stone and lime with a serif title and a large outlined ampersand, like a private client screening room or a video review hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#233F2F;--sgreen:#28643E;--stone:#DBDBD3;--lstone:#CEEBE1;--lime:#EAE200;--ink:#233F2F;--soft:#4b5c52;--white:#fff;--line:#c4c4bb;
+--s1:#DBDBD3;--s2:#28643E;--s3:#EAE200;--s4:#233F2F;--s5:#CEEBE1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--white);color:var(--ink);font:300 17px/1.55 Figtree,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:500}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:var(--green);color:var(--white);position:relative;overflow:hidden;padding-bottom:clamp(36px,5vw,56px)}
+.amp{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);font:400 clamp(340px,48vw,620px)/1 Gloock,"Walbaum Display",Georgia,serif;color:transparent;-webkit-text-stroke:2px var(--lime);opacity:.9;pointer-events:none;user-select:none}
+header .in{position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:clamp(40px,6vw,72px)}
+.logo{width:clamp(150px,18vw,210px);height:auto;display:block}
+.date{font-size:14px;color:var(--stone);margin:6px 0 0}
+h1{font:400 clamp(40px,6.2vw,64px)/1.05 Gloock,"Walbaum Display",Georgia,serif;margin:0 0 16px;max-width:12ch}
+h1 i{font-style:normal;color:var(--lime)}
+h2{font:400 clamp(30px,3.6vw,40px)/1.1 Gloock,"Walbaum Display",Georgia,serif;margin:0 0 8px;color:var(--green)}
+.lede{max-width:46ch;margin:0;color:var(--stone);font-size:18px}
+.pipe{margin-top:40px;max-width:760px}
+.pipe-bar{display:flex;height:56px;overflow:hidden;border-radius:2px}
+.pipe-bar div{display:flex;align-items:center;justify-content:center;font-weight:500;font-size:18px}
+.pipe-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;margin-top:14px}
+.key{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--stone)}
+.key .dot{box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.key b{font-size:22px;color:var(--white)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;transform:translateY(1px)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:16px}
+.nav a{color:var(--white);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-block:8px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+section:nth-of-type(even){background:var(--stone)}
+.sub{color:var(--soft);margin:0 0 24px;max-width:66ch}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.hd{font-size:14px;color:var(--soft);padding-block:8px;border-top:0}
+.name{font-weight:500;font-size:17px;color:var(--green)}
+.note{display:block;font-weight:300;font-size:14px;color:var(--soft);margin-top:2px}
+.fmt{font-size:15px;color:var(--soft)}
+.stage{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.stage .dot{box-shadow:inset 0 0 0 1px rgba(35,63,47,.35)}
+.go{justify-self:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--green);color:var(--white);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:var(--sgreen);outline:2px solid var(--lime);outline-offset:2px}
+.tbc{font-size:14px;color:var(--soft)}
+.pri{background:var(--green);color:var(--white);padding:26px clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border-radius:2px}
+.pri .name{font:400 clamp(24px,3vw,30px)/1.15 Gloock,Georgia,serif;color:var(--white)}
+.pri .note{color:var(--stone)}
+.pri .btn{background:var(--lime);color:var(--green)}
+.pri .btn:hover,.pri .btn:focus-visible{background:var(--white);outline-color:var(--white)}
+.flag{display:inline-block;font-size:14px;font-weight:500;color:var(--lime);margin-bottom:6px}
+.light{background:var(--lstone);color:var(--green)}
+.light .name{color:var(--green)}.light .flag{color:var(--sgreen)}
+.light .btn{background:var(--green);color:var(--white)}
+footer.band{background:var(--green);color:var(--stone);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+footer p{margin:0 0 8px;max-width:70ch}
+footer img{width:130px;height:auto}
+@media(max-width:720px){.hd{display:none}.row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.row .name{grid-column:1/-1}.row .go{grid-column:1/-1;justify-self:start;margin-top:6px}.pri{grid-template-columns:minmax(0,1fr)}.amp{opacity:.35;right:-30vw}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="amp" aria-hidden="true">&amp;</div>
+ <div class="in">
+  <div class="top">
+   <img class="logo" src="logo-white.png" alt="atomos, wealth and financial wellbeing">
+   <p class="date">Updated 17 December 2026</p>
+  </div>
+  <h1>Our films <i>&amp;</i> where they stand</h1>
+  <p class="lede">Every film in progress, with its stage and a link to watch and comment in Frame.io.</p>
+  <div class="pipe" aria-label="Explainer series by stage">
+   <div class="pipe-bar" id="bar"></div>
+   <div class="pipe-keys" id="keys"></div>
+  </div>
+  <nav class="nav" aria-label="Sections">
+   <a href="#wtw">Priority film</a>
+   <a href="#explainers">Explainer series</a>
+   <a href="#voxpops">Conference vox pops</a>
+   <a href="#chatsworth">Chatsworth House event</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band" id="wtw">
+ <div class="in">
+  <h2>Priority film</h2>
+  <p class="sub">The first film to land before the break.</p>
+  <div class="pri">
+   <div>
+    <span class="flag">Needs your review</span>
+    <div class="name">atomos and WTW: talking to clients</div>
+    <span class="note">Explainer film</span>
+   </div>
+   <a class="btn" href="https://next.frame.io/project/499741ce-24cd-4104-b98d-30dc14a0c9bd/view/9e12a561-83d8-4878-880d-d7a040207ae2">Watch in Frame.io</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="explainers">
+ <div class="in">
+  <h2>Explainer series</h2>
+  <p class="sub">Eight further films in the series, edited in house.</p>
+  <div class="list" id="exp"></div>
+ </div>
+</section>
+
+<section class="band" id="voxpops">
+ <div class="in">
+  <h2>Conference vox pops</h2>
+  <p class="sub">Twelve short films from the conference: six people, each cut in 9:16 and 16:9. The first three people are due 24 December, the rest in January. All the raw footage is in one Frame.io folder.</p>
+  <div class="pri light" style="margin-bottom:24px">
+   <div>
+    <span class="flag">Raw footage</span>
+    <div class="name">Conference interviews, all six people</div>
+   </div>
+   <a class="btn" href="https://f.io/0u_qPnav">Open in Frame.io</a>
+  </div>
+  <div class="list" id="vox"></div>
+ </div>
+</section>
+
+<section class="band" id="chatsworth">
+ <div class="in">
+  <h2>Chatsworth House event</h2>
+  <p class="sub">Filmed 9 September 2026 and delivered: a hero film plus eight shorter films.</p>
+  <div class="list" id="cha"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <div>
+   <p>Stages run from In production, to Needs your review, to Amends in progress, to Approved.</p>
+   <p>Where a link shows as to follow, the film is still being edited or has not yet been added to Frame.io.</p>
+  </div>
+  <img src="logo-white.png" alt="atomos">
+ </div>
+</footer>
+
+<script>
+{
+const ST={prod:['In production','var(--s1)'],rev:['Needs your review','var(--s3)'],amd:['Amends in progress','var(--s2)'],ok:['Approved','var(--s4)'],park:['Parked for 2026','var(--s5)'],sch:['Scheduled','var(--s1)'],del:['Delivered','var(--s4)']};
+const F='https://next.frame.io/project/499741ce-24cd-4104-b98d-30dc14a0c9bd/view/';
+const exp=[
+ {n:'atomos and WTW: talking to clients',f:'Explainer film',s:'rev',u:F+'9e12a561-83d8-4878-880d-d7a040207ae2',pri:1},
+ {n:'Our proposition',f:'Explainer film',s:'amd',u:'https://f.io/kcuN58_r'},
+ {n:'Working with a portfolio manager',f:'Explainer film',s:'amd',u:'https://f.io/DPDo1dj0',x:'Full six-minute version'},
+ {n:'What a good file looks like',f:'Explainer film',s:'amd',u:'https://f.io/C_UUi9xx'},
+ {n:'Restricted vs unrestricted',f:'Explainer film',s:'prod',u:F+'913d7f03-7b34-4340-a273-fa170e05c550',x:'Link shows the earlier cut and its comments. New cut to follow'},
+ {n:'Why a client should move',f:'Explainer film',s:'rev',u:'',x:'Cut ready; Frame.io link to follow'},
+ {n:'Supporting vulnerable clients',f:'Explainer film',s:'prod',u:''},
+ {n:'How a case moves',f:'Explainer film',s:'prod',u:''},
+ {n:'AI and your money',f:'Explainer film',s:'park',u:'https://f.io/Q7BcgNrf',x:'Held for 2026'}
+];
+const vox=[
+ ['Kenneth Fry','Head of Tunbridge Wells','24 Dec'],['Paul Stevens','Senior Portfolio Manager','24 Dec'],['Gemma Stewart','Financial Planner','24 Dec'],
+ ['Shane Mpofu','Financial Adviser','January'],['David Battersby','Portfolio Manager','January'],['Jemma King','Financial Planner','January']
+].map(([n,r,d])=>({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''}));
+const cha=[{n:'Hero film',f:'Event film, 9:16 and square',s:'del',u:''},
+ ...[1,2,3,4,5,6,7,8].map(i=>({n:'Film '+i,f:'Event film, 9:16 and 1:1',s:'del',u:''}))];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=v=>`<div class="row"><div class="name">${esc(v.n)}${v.x?`<span class="note">${esc(v.x)}</span>`:''}</div><div class="fmt">${esc(v.f)}</div><div class="stage"><span class="dot" style="background:${ST[v.s][1]}"></span>${ST[v.s][0]}</div><div class="go">${v.u?`<a class="btn" href="${esc(v.u)}">Watch in Frame.io</a>`:'<span class="tbc">Link to follow</span>'}</div></div>`;
+const hd='<div class="row hd"><div>Film</div><div>Format</div><div>Stage</div><div></div></div>';
+document.getElementById('exp').innerHTML=hd+exp.filter(v=>!v.pri).map(row).join('');
+document.getElementById('vox').innerHTML=hd+vox.map(row).join('');
+document.getElementById('cha').innerHTML=hd+cha.map(row).join('');
+const order=['prod','rev','amd','ok','park'];
+const cnt=order.map(k=>[k,exp.filter(v=>v.s===k).length]);
+const tot=exp.length;
+document.getElementById('bar').innerHTML=cnt.filter(([,c])=>c).map(([k,c])=>`<div style="width:${c/tot*100}%;background:${ST[k][1]};color:${k==='amd'||k==='ok'?'#fff':'#233F2F'}">${c}</div>`).join('');
+document.getElementById('keys').innerHTML=cnt.map(([k,c])=>`<div class="key"><span class="dot" style="background:${ST[k][1]}"></span><b>${c}</b>${ST[k][0]}</div>`).join('');
+}
+</script>
+</body>
+</html>
