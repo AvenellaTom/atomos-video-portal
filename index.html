@@ -78,40 +78,32 @@ footer img{width:130px;height:auto}
    <p class="date">Updated 17 December 2026</p>
   </div>
   <h1>Our films <i>&amp;</i> where they stand</h1>
-  <p class="lede">Every film in progress, with its stage and a link to watch and comment in Frame.io.</p>
+  <p class="lede" id="lede">Every film in progress, with its stage and a link to watch and comment in Frame.io.</p>
   <div class="pipe" aria-label="Explainer series by stage">
    <div class="pipe-bar" id="bar"></div>
    <div class="pipe-keys" id="keys"></div>
   </div>
   <nav class="nav" aria-label="Sections">
-   <a href="#wtw">Priority film</a>
-   <a href="#explainers">Explainer series</a>
+   <a href="#review">Ready for your review</a>
+   <a href="#progress">Still being edited</a>
    <a href="#voxpops">Conference vox pops</a>
-   <a href="#chatsworth">Chatsworth House event</a>
   </nav>
  </div>
 </header>
 
-<section class="band" id="wtw">
+<section class="band" id="review">
  <div class="in">
-  <h2>Priority film</h2>
-  <p class="sub">The first film to land before the break.</p>
-  <div class="pri">
-   <div>
-    <span class="flag">Amends in progress</span>
-    <div class="name">atomos and WTW: talking to clients</div>
-    <span class="note">Explainer film. Version 2 is being edited to fix one on-screen number</span>
-   </div>
-   <a class="btn" href="https://next.frame.io/project/499741ce-24cd-4104-b98d-30dc14a0c9bd/view/2d65dfca-2bba-4112-9535-a68940429ab7">Watch in Frame.io</a>
-  </div>
+  <h2>Ready for your review</h2>
+  <p class="sub">These explainer films are ready to watch. Please leave your comments in Frame.io.</p>
+  <div class="list" id="exp-rev"></div>
  </div>
 </section>
 
-<section class="band" id="explainers">
+<section class="band" id="progress">
  <div class="in">
-  <h2>Explainer series</h2>
-  <p class="sub">Eight further films in the series, edited in house.</p>
-  <div class="list" id="exp"></div>
+  <h2>Still being edited</h2>
+  <p class="sub">Not ready for review yet. Each film moves up to the section above once its new cut is in Frame.io.</p>
+  <div class="list" id="exp-wip"></div>
  </div>
 </section>
 
@@ -130,14 +122,6 @@ footer img{width:130px;height:auto}
  </div>
 </section>
 
-<section class="band" id="chatsworth">
- <div class="in">
-  <h2>Chatsworth House event</h2>
-  <p class="sub">Filmed 9 September 2026 and delivered: a hero film plus eight shorter films.</p>
-  <div class="list" id="cha"></div>
- </div>
-</section>
-
 <footer class="band">
  <div class="in">
   <div>
@@ -153,7 +137,7 @@ footer img{width:130px;height:auto}
 const ST={prod:['In production','var(--s1)'],rev:['Needs your review','var(--s3)'],amd:['Amends in progress','var(--s2)'],ok:['Approved','var(--s4)'],sch:['Scheduled','var(--s1)'],del:['Delivered','var(--s4)']};
 const F='https://next.frame.io/project/499741ce-24cd-4104-b98d-30dc14a0c9bd/view/';
 const exp=[
- {n:'atomos and WTW: talking to clients',f:'Explainer film',s:'amd',u:F+'2d65dfca-2bba-4112-9535-a68940429ab7',x:'Version 2. Being edited to fix one on-screen number',pri:1},
+ {n:'atomos and WTW: talking to clients',f:'Explainer film',s:'amd',u:F+'2d65dfca-2bba-4112-9535-a68940429ab7',x:'Priority film. Version 2 is being edited to fix one on-screen number'},
  {n:'Our proposition',f:'Explainer film',s:'amd',u:'https://f.io/kcuN58_r'},
  {n:'Working with a portfolio manager',f:'Explainer film',s:'rev',u:F+'74f326c2-0d5c-4b06-a69c-ee48b1edbb79',x:'Version 2'},
  {n:'What a good file looks like',f:'Explainer film',s:'rev',u:F+'3df15b75-ac19-4eb8-9ece-dab6bf6039c8',x:'Version 2'},
@@ -167,14 +151,16 @@ const vox=[
  ['Kenneth Fry','Head of Tunbridge Wells','24 Dec'],['Paul Stevens','Senior Portfolio Manager','24 Dec'],['Gemma Stewart','Financial Planner','24 Dec'],
  ['Shane Mpofu','Financial Adviser','January'],['David Battersby','Portfolio Manager','January'],['Jemma King','Financial Planner','January']
 ].map(([n,r,d])=>({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''}));
-const cha=[{n:'Hero film',f:'Event film, 9:16 and square',s:'del',u:''},
- ...[1,2,3,4,5,6,7,8].map(i=>({n:'Film '+i,f:'Event film, 9:16 and 1:1',s:'del',u:''}))];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=v=>`<div class="row"><div class="name">${esc(v.n)}${v.x?`<span class="note">${esc(v.x)}</span>`:''}</div><div class="fmt">${esc(v.f)}</div><div class="stage"><span class="dot" style="background:${ST[v.s][1]}"></span>${ST[v.s][0]}</div><div class="go">${v.u?`<a class="btn" href="${esc(v.u)}">Watch in Frame.io</a>`:'<span class="tbc">Link to follow</span>'}</div></div>`;
 const hd='<div class="row hd"><div>Film</div><div>Format</div><div>Stage</div><div></div></div>';
-document.getElementById('exp').innerHTML=hd+exp.filter(v=>!v.pri).map(row).join('');
+const rk={amd:0,prod:1,ok:2};
+const ready=exp.filter(v=>v.s==='rev'), wip=exp.filter(v=>v.s!=='rev').sort((a,b)=>rk[a.s]-rk[b.s]);
+document.getElementById('exp-rev').innerHTML=ready.length?hd+ready.map(row).join(''):'<p class="sub">Nothing waiting for review right now.</p>';
+document.getElementById('exp-wip').innerHTML=hd+wip.map(row).join('');
+const w=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
+document.getElementById('lede').textContent=`${w[ready.length]||ready.length} explainer film${ready.length===1?' is':'s are'} ready for your review. ${w[wip.length]||wip.length} ${wip.length===1?'is':'are'} still being edited.`;
 document.getElementById('vox').innerHTML=hd+vox.map(row).join('');
-document.getElementById('cha').innerHTML=hd+cha.map(row).join('');
 const order=['prod','rev','amd','ok'];
 const cnt=order.map(k=>[k,exp.filter(v=>v.s===k).length]);
 const tot=exp.length;
