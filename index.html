@@ -81,7 +81,7 @@ footer img{width:130px;height:auto}
  <div class="in">
   <div class="top">
    <img class="logo" src="logo-white.png" alt="atomos, wealth and financial wellbeing">
-   <p class="date">Updated 17 December 2026</p>
+   <p class="date">Updated 18 December 2026</p>
   </div>
   <h1>Our films <i>&amp;</i> where they stand</h1>
   <p class="lede" id="lede">Every film in progress, with its stage and a link to watch and comment in Frame.io.</p>
@@ -150,7 +150,7 @@ footer img{width:130px;height:auto}
 
 <script>
 {
-const ST={prod:['In production','var(--s1)'],rev:['Needs your review','var(--s3)'],amd:['Amends in progress','var(--s2)'],ok:['Approved','var(--s4)'],sch:['Scheduled','var(--s1)'],del:['Delivered','var(--s4)']};
+const ST={prod:['In production','var(--s1)'],rev:['Needs your review','var(--s3)'],amd:['Amends in progress','var(--s2)'],ok:['Approved','var(--s4)'],sch:['Scheduled','var(--s1)'],del:['Delivered','var(--s4)'],cut:['Edit complete','var(--s5)']};
 const F='https://next.frame.io/project/499741ce-24cd-4104-b98d-30dc14a0c9bd/view/';
 const exp=[
  {n:'atomos and WTW: talking to clients',f:'Explainer film',s:'rev',u:F+'2d65dfca-2bba-4112-9535-a68940429ab7',x:'Priority film. Version 2',d:'2026-12-16'},
@@ -159,14 +159,14 @@ const exp=[
  {n:'What a good file looks like',f:'Explainer film',s:'rev',u:F+'3df15b75-ac19-4eb8-9ece-dab6bf6039c8',x:'Version 2',d:'2026-12-17'},
  {n:'Restricted vs unrestricted',f:'Explainer film',s:'rev',u:F+'0c054e30-329a-4bbd-918c-905fd3af24a5',x:'Version 3',d:'2026-12-17'},
  {n:'Why a client should move',f:'Explainer film',s:'rev',u:F+'4d71242e-4e17-4eec-bbc6-ede5334ecd4e',x:'Version 1',d:'2026-12-16'},
- {n:'Supporting vulnerable clients',f:'Explainer film',s:'prod',u:''},
+ {n:'Supporting vulnerable clients',f:'Explainer film',s:'amd',u:'',x:'Version 1 is cut and being polished in house. Frame.io link to follow'},
  {n:'How a case moves',f:'Explainer film',s:'rev',u:F+'02f0514d-25f9-45a7-b9cb-3b8faad92ec5',x:'Version 1',d:'2026-12-17'},
  {n:'AI and your money',f:'Explainer film',s:'rev',u:F+'4835dcf0-1c30-4c56-bdbf-3b71f1f3b8fc',x:'Version 2',d:'2026-12-17'}
 ];
 const vox=[
- ['Kenneth Fry','Head of Tunbridge Wells','24 Dec','https://next.frame.io/project/d40a0e96-05cb-4a3a-a2f8-ee868d3131e6/view/ed577b65-b70e-4ea5-9789-c3d711f9acaa','2026-12-17'],['Paul Stevens','Senior Portfolio Manager','24 Dec'],['Gemma Stewart','Financial Planner','24 Dec'],
+ ['Kenneth Fry','Head of Tunbridge Wells','24 Dec','https://next.frame.io/project/d40a0e96-05cb-4a3a-a2f8-ee868d3131e6/view/ed577b65-b70e-4ea5-9789-c3d711f9acaa','2026-12-17'],['Paul Stevens','Senior Portfolio Manager','24 Dec','','','cut',''],['Gemma Stewart','Financial Planner','24 Dec','','','prod','Due 24 Dec'],
  ['Shane Mpofu','Financial Adviser','January'],['David Battersby','Portfolio Manager','January'],['Jemma King','Financial Planner','January']
-].map(([n,r,d,u,a])=>u?({n,x:r+'. Version 1',f:'Vox pop, 9:16 and 16:9',s:'rev',u,d:a}):({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''})).sort((a,b)=>(b.s==='rev')-(a.s==='rev'));
+].map(([n,r,d,u,a,st,nt])=>u?({n,x:r+'. Version 1',f:'Vox pop, 9:16 and 16:9',s:'rev',u,d:a}):st?({n,x:r+(nt?'. '+nt:''),f:'Vox pop, 9:16 and 16:9',s:st,u:''}):({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''})).sort((a,b)=>(b.s==='rev')-(a.s==='rev'));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const td=(n=>n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'))(new Date());
 const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
