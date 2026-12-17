@@ -150,7 +150,7 @@ footer img{width:130px;height:auto}
 
 <script>
 {
-const ST={prod:['In production','var(--s1)'],rev:['Needs your review','var(--s3)'],amd:['Amends in progress','var(--s2)'],ok:['Approved','var(--s4)'],park:['Parked for 2026','var(--s5)'],sch:['Scheduled','var(--s1)'],del:['Delivered','var(--s4)']};
+const ST={prod:['In production','var(--s1)'],rev:['Needs your review','var(--s3)'],amd:['Amends in progress','var(--s2)'],ok:['Approved','var(--s4)'],sch:['Scheduled','var(--s1)'],del:['Delivered','var(--s4)']};
 const F='https://next.frame.io/project/499741ce-24cd-4104-b98d-30dc14a0c9bd/view/';
 const exp=[
  {n:'atomos and WTW: talking to clients',f:'Explainer film',s:'amd',u:F+'2d65dfca-2bba-4112-9535-a68940429ab7',x:'Version 2. Being edited to fix one on-screen number',pri:1},
@@ -175,7 +175,7 @@ const hd='<div class="row hd"><div>Film</div><div>Format</div><div>Stage</div><d
 document.getElementById('exp').innerHTML=hd+exp.filter(v=>!v.pri).map(row).join('');
 document.getElementById('vox').innerHTML=hd+vox.map(row).join('');
 document.getElementById('cha').innerHTML=hd+cha.map(row).join('');
-const order=['prod','rev','amd','ok','park'];
+const order=['prod','rev','amd','ok'];
 const cnt=order.map(k=>[k,exp.filter(v=>v.s===k).length]);
 const tot=exp.length;
 document.getElementById('bar').innerHTML=cnt.filter(([,c])=>c).map(([k,c])=>`<div style="width:${c/tot*100}%;background:${ST[k][1]};color:${k==='amd'||k==='ok'?'#fff':'#233F2F'}">${c}</div>`).join('');
