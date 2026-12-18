@@ -159,14 +159,19 @@ const exp=[
  {n:'What a good file looks like',f:'Explainer film',s:'rev',u:F+'3df15b75-ac19-4eb8-9ece-dab6bf6039c8',x:'Version 2',d:'2026-12-17'},
  {n:'Restricted vs unrestricted',f:'Explainer film',s:'rev',u:F+'0c054e30-329a-4bbd-918c-905fd3af24a5',x:'Version 3',d:'2026-12-17'},
  {n:'Why a client should move',f:'Explainer film',s:'rev',u:F+'4d71242e-4e17-4eec-bbc6-ede5334ecd4e',x:'Version 1',d:'2026-12-16'},
- {n:'Supporting vulnerable clients',f:'Explainer film',s:'amd',u:'',x:'Version 1 is cut and being polished in house. Frame.io link to follow'},
+ {n:'Supporting vulnerable clients',f:'Explainer film',s:'rev',u:F+'e2d8e714-a2a9-4a4f-86d5-056a6505a08c',x:'Version 1',d:'2026-12-18'},
  {n:'How a case moves',f:'Explainer film',s:'rev',u:F+'02f0514d-25f9-45a7-b9cb-3b8faad92ec5',x:'Version 1',d:'2026-12-17'},
  {n:'AI and your money',f:'Explainer film',s:'rev',u:F+'4835dcf0-1c30-4c56-bdbf-3b71f1f3b8fc',x:'Version 2',d:'2026-12-17'}
 ];
+const VX='https://next.frame.io/project/d40a0e96-05cb-4a3a-a2f8-ee868d3131e6/view/',VF='Vox pop, 9:16 and 16:9';
 const vox=[
- ['Kenneth Fry','Head of Tunbridge Wells','24 Dec','https://next.frame.io/project/d40a0e96-05cb-4a3a-a2f8-ee868d3131e6/view/ed577b65-b70e-4ea5-9789-c3d711f9acaa','2026-12-17'],['Paul Stevens','Senior Portfolio Manager','24 Dec','','','cut',''],['Gemma Stewart','Financial Planner','24 Dec','','','prod','Due 24 Dec'],
- ['Shane Mpofu','Financial Adviser','January'],['David Battersby','Portfolio Manager','January'],['Jemma King','Financial Planner','January']
-].map(([n,r,d,u,a,st,nt])=>u?({n,x:r+'. Version 1',f:'Vox pop, 9:16 and 16:9',s:'rev',u,d:a}):st?({n,x:r+(nt?'. '+nt:''),f:'Vox pop, 9:16 and 16:9',s:st,u:''}):({n,x:r+'. Due '+d,f:'Vox pop, 9:16 and 16:9',s:'sch',u:''})).sort((a,b)=>(b.s==='rev')-(a.s==='rev'));
+ {n:'Kenneth Fry',x:'Head of Tunbridge Wells. Version 2. Job title and number sizing still being fixed',f:VF,s:'rev',u:VX+'41c5e179-1712-46ed-96bf-0cf93b1d1f7e',d:'2026-12-18'},
+ {n:'Paul Stevens',x:'Senior Portfolio Manager. Version 1',f:VF,s:'rev',u:VX+'751bca5e-e13e-4c01-aad2-aa14345cc4b5',d:'2026-12-18'},
+ {n:'David Battersby',x:'Portfolio Manager. Version 1',f:VF,s:'rev',u:VX+'258c4e34-0983-4649-aeae-4d3b984c3f6f',d:'2026-12-18'},
+ {n:'Gemma Stewart',x:'Financial Planner. Due 24 Dec',f:VF,s:'prod',u:''},
+ {n:'Shane Mpofu',x:'Financial Adviser. Due January',f:VF,s:'sch',u:''},
+ {n:'Jemma King',x:'Financial Planner. Due January',f:VF,s:'sch',u:''}
+].sort((a,b)=>(b.s==='rev')-(a.s==='rev'));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const td=(n=>n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'))(new Date());
 const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -177,14 +182,14 @@ const rk={amd:0,prod:1,ok:2};
 const $=(id,p,v)=>{const e=document.getElementById(id);if(e)e[p]=v;};
 const ready=exp.filter(v=>v.s==='rev').sort((a,b)=>(b.x||'').startsWith('Priority')-(a.x||'').startsWith('Priority')||(b.d||'').localeCompare(a.d||'')), wip=exp.filter(v=>v.s!=='rev').sort((a,b)=>rk[a.s]-rk[b.s]);
 $('exp-rev','innerHTML',ready.length?hd+ready.map(row).join(''):'<p class="sub">Nothing waiting for review right now.</p>');
-$('exp-wip','innerHTML',hd+wip.map(row).join(''));
+$('exp-wip','innerHTML',wip.length?hd+wip.map(row).join(''):'<p class="sub">Nothing left in the edit. Every explainer film is now ready for your review.</p>');
 $('vox','innerHTML',hd+vox.map(row).join(''));
 const w=['none','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const nw=n=>w[n]||String(n), Nw=n=>{const t=nw(n);return t[0].toUpperCase()+t.slice(1)};
 const vr=vox.filter(v=>v.s==='rev'),vs=vox.filter(v=>v.s!=='rev');
 const nt=[...ready,...vr].filter(v=>v.d===td).length;
 $('lede','textContent',`Two open projects. ${Nw(ready.length)} explainer film${ready.length===1?'':'s'} and ${nw(vr.length)} vox pop${vr.length===1?'':'s'} ${ready.length+vr.length===1?'is':'are'} ready for your review.`+(nt?` ${Nw(nt)} ${nt===1?'was':'were'} added today.`:''));
-$('exp-sum','textContent',`Made in house. ${Nw(ready.length)} ready for your review, ${nw(wip.length)} still being edited.`);
+$('exp-sum','textContent',wip.length?`Made in house. ${Nw(ready.length)} ready for your review, ${nw(wip.length)} still being edited.`:`Made in house. All ${nw(ready.length)} are ready for your review.`);
 $('vox-sum','textContent',`Filmed at the conference. ${Nw(vr.length)} ready for your review, ${nw(vs.length)} still to come.`);
 }
 </script>
